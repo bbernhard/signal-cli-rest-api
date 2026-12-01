@@ -595,6 +595,7 @@ func (s *SignalClient) send(signalCliSendRequest ds.SignalCliSendRequest) (*ds.S
 			PreviewImage       *string  `json:"preview-image,omitempty"`
 			PreviewDescription *string  `json:"preview-description,omitempty"`
 			ViewOnce           bool     `json:"view-once,omitempty"`
+			VoiceNote          bool     `json:"voice-note,omitempty"`
 		}
 
 		request := Request{Message: signalCliSendRequest.Message}
@@ -617,6 +618,8 @@ func (s *SignalClient) send(signalCliSendRequest ds.SignalCliSendRequest) (*ds.S
 		if signalCliSendRequest.ViewOnce != nil && *signalCliSendRequest.ViewOnce {
 			request.ViewOnce = true
 		}
+
+		request.VoiceNote = isVoiceNote(attachmentEntries)
 
 		request.Sticker = signalCliSendRequest.Sticker
 		if signalCliSendRequest.Mentions != nil {
@@ -756,6 +759,10 @@ func (s *SignalClient) send(signalCliSendRequest ds.SignalCliSendRequest) (*ds.S
 
 		if signalCliSendRequest.ViewOnce != nil && *signalCliSendRequest.ViewOnce {
 			cmd = append(cmd, "--view-once")
+		}
+
+		if isVoiceNote(attachmentEntries) {
+			cmd = append(cmd, "--voice-note")
 		}
 
 		rawData, err = s.cliClient.Execute(true, cmd, signalCliSendRequest.Message)
