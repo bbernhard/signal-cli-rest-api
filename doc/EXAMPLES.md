@@ -61,6 +61,13 @@ e.g:
   `TMPFILE="$(base64 video.mp4)"`
   `echo '{"message": "Test video", "base64_attachments": ["'"$TMPFILE"'"], "number": "+431212131491291", "recipients": ["+4354546464654"]}' | curl -X POST -H "Content-Type: application/json" -d @- 'http://127.0.0.1:8080/v2/send'`
 
+- Send a voice note
+
+  A message with a single audio attachment is sent as a voice note.
+
+  `TMPFILE="$(base64 voice.m4a)"`
+  `echo '{"base64_attachments": ["data:audio/mp4;base64,'"$TMPFILE"'"], "number": "+431212131491291", "recipients": ["+4354546464654"]}' | curl -X POST -H "Content-Type: application/json" -d @- 'http://127.0.0.1:8080/v2/send'`
+
 - Send a message to a group
 
   The group id can be obtained via the "List groups" REST call.
