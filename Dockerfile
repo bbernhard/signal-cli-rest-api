@@ -140,7 +140,7 @@ ENV SIGNAL_CLI_REST_API_PLUGIN_SHARED_OBJ_DIR=/usr/bin/
 
 RUN dpkg-reconfigure debconf --frontend=noninteractive \
 	&& apt-get update \
-	&& apt-get install -y --no-install-recommends util-linux openjdk-25-jre curl locales xz-utils \
+	&& apt-get install -y --no-install-recommends util-linux openjdk-25-jre-headless curl locales xz-utils \
 	&& apt-get clean \
 	&& rm -rf /var/lib/apt/lists/* 
 
