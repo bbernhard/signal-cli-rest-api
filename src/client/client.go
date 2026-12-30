@@ -821,13 +821,14 @@ func (s *SignalClient) About() About {
 	return about
 }
 
-func (s *SignalClient) RegisterNumber(number string, useVoice bool, captcha string) error {
+func (s *SignalClient) RegisterNumber(number string, useVoice bool, captcha string, recovery_key string) error {
 	var err error
 	var jsonRpc2Client *JsonRpc2Client
 	if s.signalCliMode == JsonRpc {
 		type Request struct {
 			UseVoice bool   `json:"voice,omitempty"`
 			Captcha  string `json:"captcha,omitempty"`
+			RecoveryKey  string `json:"recovery_key,omitempty"`
 			Account  string `json:"account,omitempty"`
 		}
 		request := Request{Account: number}
@@ -838,6 +839,10 @@ func (s *SignalClient) RegisterNumber(number string, useVoice bool, captcha stri
 
 		if captcha != "" {
 			request.Captcha = captcha
+		}
+
+		if recovery_key != "" {
+			request.RecoveryKey = recovery_key
 		}
 
 		jsonRpc2Client, err = s.getJsonRpc2Client()
@@ -854,6 +859,10 @@ func (s *SignalClient) RegisterNumber(number string, useVoice bool, captcha stri
 
 		if captcha != "" {
 			command = append(command, []string{"--captcha", captcha}...)
+		}
+
+		if recovery_key != "" {
+			command = append(command, []string{"--recovery-key", recovery_key}...)
 		}
 
 		_, err = s.cliClient.Execute(true, command, "")

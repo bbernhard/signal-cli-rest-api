@@ -86,6 +86,7 @@ type Configuration struct {
 type RegisterNumberRequest struct {
 	UseVoice bool   `json:"use_voice,omitempty"`
 	Captcha  string `json:"captcha,omitempty"`
+	RecoveryKey  string `json:"recovery_key,omitempty"`
 }
 
 type UnregisterNumberRequest struct {
@@ -326,7 +327,7 @@ func (a *Api) RegisterNumber(c *gin.Context) {
 		return
 	}
 
-	err = a.signalClient.RegisterNumber(number, req.UseVoice, req.Captcha)
+	err = a.signalClient.RegisterNumber(number, req.UseVoice, req.Captcha, req.RecoveryKey)
 	if err != nil {
 		switch err.(type) {
 		case *client.InvalidTransportError:
